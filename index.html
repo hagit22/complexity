@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="omelette-owns-print">
+<title>יעילות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg: #f5ead8;
+  --color-surface: #ebddc5;
+  --color-text: #201e1d;
+  --color-accent: #c67139;
+  --color-accent-2: #7a8a5e;
+  --color-neutral-100: #f9f4ed; --color-neutral-600: #82796a; --color-neutral-900: #2e2b25;
+  --color-accent-100: #fff2eb; --color-accent-200: #ffe1d0; --color-accent-300: #ffc6a5; --color-accent-600: #b2622d; --color-accent-700: #8c491a;
+  --color-accent-2-500: #8fa073; --color-accent-2-600: #728157; --color-accent-2-700: #56633f; --color-accent-2-800: #3d472b;
+  --font-heading: 'Suez One', "Segoe UI", Arial, serif;
+  --font-body: 'Rubik', "Segoe UI", Arial, sans-serif;
+  --font-code: Consolas, ui-monospace, SFMono-Regular, monospace;
+  --radius-lg: 32px;
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+  --type-title: 68px; --type-body: 40px; --type-small: 34px; --type-kicker: 27px;
+  --pad-x: 120px; --pad-top: 72px; --pad-bottom: 110px;
+  --page-foot-note: "יעילות";
+  --color-muted: color-mix(in srgb, var(--color-text) 72%, transparent);
+  --color-sage-tint: color-mix(in srgb, var(--color-accent-2) 14%, var(--color-bg));
+  --color-divider: color-mix(in srgb, #201e1d 16%, transparent);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2e2b25 14%, transparent);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #15130f; overflow: hidden; }
+body { font-family: var(--font-body); }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent-600); }
+bdi, .ltr { unicode-bidi: isolate; direction: ltr; }
+#stage { position: absolute; top: 50%; left: 50%; width: 1920px; height: 1080px; transform-origin: center center; }
+.slide { position: absolute; inset: 0; display: none; flex-direction: column; background: var(--color-bg); color: var(--color-text); text-wrap: pretty; padding: var(--pad-top) var(--pad-x) var(--pad-bottom); }
+.slide.active { display: flex; }
+.slide-title { font-family: var(--font-heading); font-weight: 400; font-size: var(--type-title); line-height: 1.2; margin: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+.caption { font-size: 38px; font-weight: 600; color: var(--color-accent-700); margin: 16px 0 0; }
+.page-foot { position: absolute; left: var(--pad-x); bottom: 34px; font-size: 24px; color: color-mix(in srgb, var(--color-text) 62%, transparent); background: var(--color-surface); border-radius: 999px; padding: 8px 18px; }
+.page-foot::before { content: "6 · "; }
+.page-foot::after { content: var(--page-foot-note); }
+.code { font-family: var(--font-code); }
+.code-block { direction: ltr; text-align: left; white-space: pre; margin: 0; background: var(--color-neutral-900); color: var(--color-neutral-100); border-radius: var(--radius-lg); padding: 44px 52px; font-family: var(--font-code); font-size: 36px; line-height: 1.5; box-shadow: var(--shadow-md); }
+.code-block .hl { color: var(--color-accent-300); font-weight: 700; }
+.code-block.sm { font-size: 31px; padding: 34px 44px; line-height: 1.45; }
+
+/* cover */
+.cover { justify-content: center; align-items: center; text-align: center; }
+.display { font-family: var(--font-heading); font-weight: 400; font-size: 180px; line-height: 1.1; margin: 0; }
+.cover .meta { position: absolute; bottom: 108px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; font-size: 30px; color: var(--color-muted); }
+
+/* terms */
+.terms { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: center; margin-top: 30px; }
+.term { display: flex; flex-direction: column; gap: 22px; padding: 52px 44px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.term h3 { font-family: var(--font-heading); font-weight: 400; font-size: 60px; line-height: 1.15; margin: 0; }
+.term .en { font-size: 36px; font-weight: 600; color: var(--color-muted); }
+.term p { font-size: 36px; line-height: 1.35; margin: 0; }
+.term .kicker { font-size: var(--type-kicker); font-weight: 600; color: var(--color-muted); }
+.announce { justify-content: center; }
+.ann-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 64px; }
+.ann-list li { display: flex; flex-direction: column; gap: 24px; font-family: var(--font-heading); font-size: 96px; line-height: 1.15; padding-right: 72px; position: relative; }
+.ann-list li::before { content: ""; position: absolute; right: 0; top: 40px; width: 32px; height: 32px; border-radius: 50%; background: var(--color-accent); }
+.ann-sub { display: flex; flex-wrap: wrap; gap: 20px; font-family: var(--font-body); }
+.ann-pill { font-size: 48px; font-weight: 600; padding: 12px 36px; border-radius: 999px; background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.sweet-badge { position: absolute; left: 360px; bottom: 170px; font-family: var(--font-body); font-weight: 600; font-size: 48px; padding: 12px 36px; border-radius: 999px; background: var(--color-sage-tint); color: var(--color-accent-2-700); box-shadow: var(--shadow-sm); }
+.sweet-badge.reveal { transform: rotate(-8deg) translateY(16px); }
+.sweet-badge.reveal.in { transform: rotate(-8deg); }
+.ann-list { gap: 48px; }
+.ann-list li { font-size: 88px; }
+.term.main { background: var(--color-sage-tint); outline: 5px solid var(--color-accent-2); transform: scale(1.06); }
+.term.main h3 { color: var(--color-accent-2-800); }
+.term.main .en { color: var(--color-accent-2-700); }
+.term.off { background: var(--color-surface); }
+.term.off h3 { color: var(--color-muted); text-decoration: line-through; text-decoration-thickness: 5px; }
+.note-pill { align-self: flex-start; margin-top: 36px; padding: 22px 40px; border-radius: 999px; background: var(--color-accent-100); color: var(--color-accent-700); font-size: 40px; font-weight: 600; }
+
+/* mentimeter box */
+.menti { display: flex; align-items: center; gap: 20px; padding: 14px 14px 14px 28px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); color: var(--color-text); text-decoration: none; flex-shrink: 0; }
+a.menti:hover { background: var(--color-accent-200); color: var(--color-text); }
+.menti .qr { width: 110px; height: 110px; border-radius: 18px; background: var(--color-neutral-100); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--color-neutral-600); background-size: cover; }
+.menti .txt { display: flex; flex-direction: column; gap: 4px; font-size: 26px; white-space: nowrap; }
+.nv { font-family: var(--font-code); font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+.menti .txt b { direction: ltr; }
+body.backup .menti { display: none; }
+/* Mentimeter mode (default): options show without counters; backup mode (key M): live counting on the slide */
+body:not(.backup) .opt .cnt, body:not(.backup) .opt .bar, body:not(.backup) .controls .ghost { display: none; }
+body:not(.backup) .opt { pointer-events: none; }
+body:not(.backup) .r-col .cnt, body:not(.backup) .r-col .bar-wrap, body:not(.backup) .r-foot { display: none; }
+body:not(.backup) .r-cols { height: auto; }
+body:not(.backup) .r-col { pointer-events: none; }
+.mode-pill { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); font-size: 15px; background: var(--color-accent); color: var(--color-bg); padding: 6px 18px; border-radius: 999px; z-index: 10; display: none; white-space: nowrap; }
+body.backup .mode-pill { display: block; }
+
+/* choice voting */
+.q-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+.vote { display: flex; flex-direction: column; gap: 24px; }
+.vote.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.opt { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 40px; border-radius: 999px; background: var(--color-surface); box-shadow: var(--shadow-sm); border: none; cursor: pointer; font-size: 44px; font-weight: 500; user-select: none; font-family: inherit; color: inherit; text-align: right; }
+.vote.row .opt { font-size: 36px; padding: 20px 32px; }
+.opt:hover { background: var(--color-accent-200); }
+.opt .bar { position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: var(--color-accent-300); transition: width .4s ease; }
+.opt .lbl, .opt .cnt { position: relative; display: flex; align-items: center; gap: 16px; }
+.opt .cnt { font-weight: 700; }
+.opt .tag { display: none; font-size: 24px; font-weight: 700; padding: 6px 16px; border-radius: 999px; background: var(--color-bg); color: var(--color-accent-2-700); }
+.vote.revealed .opt.correct { background: var(--color-accent-2-500); color: var(--color-bg); }
+.vote.revealed .opt.correct .bar { background: var(--color-accent-2-600); }
+.vote.revealed .opt.correct .tag { display: inline-block; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+.btn { white-space: nowrap; font-family: var(--font-heading); font-weight: 400; font-size: 28px; padding: 14px 32px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; background: var(--color-accent); color: var(--color-bg); }
+.btn:hover { background: var(--color-accent-600); }
+.btn.ghost { background: transparent; color: var(--color-text); border-color: var(--color-divider); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn:focus-visible, .opt:focus-visible, .tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.two-code { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 28px; }
+.two-code h3 { font-family: var(--font-heading); font-weight: 400; font-size: 40px; color: var(--color-accent-700); margin: 0 0 14px; }
+
+/* discount rating */
+.deal-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 100px; align-items: center; }
+.deal { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.round { white-space: nowrap; font-size: 30px; font-weight: 600; padding: 8px 24px; border-radius: 999px; background: var(--color-sage-tint); color: var(--color-accent-2-800); }
+.item { font-family: var(--font-heading); font-size: 64px; line-height: 1.1; }
+.price { font-family: var(--font-heading); font-size: 150px; line-height: 1; white-space: nowrap; }
+.price.long { font-size: 120px; }
+.off-pill { display: flex; align-items: baseline; gap: 20px; padding: 20px 40px; border-radius: 999px; background: var(--color-accent); color: var(--color-bg); }
+.off-pill span { font-size: 40px; font-weight: 600; }
+.off-pill b { font-family: var(--font-heading); font-weight: 400; font-size: 72px; line-height: 1; }
+.rating { display: flex; flex-direction: column; gap: 20px; }
+.r-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; height: 400px; align-items: end; }
+.r-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 10px; cursor: pointer; user-select: none; background: none; border: none; padding: 0; font-family: inherit; color: inherit; }
+.r-col .cnt { font-weight: 700; font-size: 34px; flex-shrink: 0; }
+.r-col .bar-wrap { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; }
+.r-col .bar { width: 100%; height: 0; min-height: 16px; border-radius: 22px; transition: height .4s ease; }
+.r-col .bar { background: var(--color-neutral-600); }
+.r-col.hi .bar { background: var(--color-accent); }
+.r-col .num { flex-shrink: 0; width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-surface); box-shadow: var(--shadow-sm); font-family: var(--font-heading); font-size: 44px; }
+.r-col:hover .num { background: var(--color-accent-200); }
+.r-scale { display: flex; justify-content: space-between; font-size: 28px; color: var(--color-muted); }
+.r-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; font-size: 36px; }
+.r-foot .avg { font-family: var(--font-heading); font-size: 52px; color: var(--color-accent-700); }
+
+/* real world */
+.world { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto auto; column-gap: 60px; row-gap: 22px; margin-top: 40px; }
+.world > div { grid-row: span 3; display: grid; grid-template-rows: subgrid; min-height: 0; }
+.world h3 { font-family: var(--font-heading); font-weight: 400; font-size: 52px; margin: 0; }
+.world p { font-size: 36px; line-height: 1.35; margin: 0; }
+.img-drop { flex: 1; min-height: 0; border-radius: 36px; background: var(--color-surface) center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 30px; color: var(--color-neutral-600); }
+.img-drop.filled { font-size: 0; }
+
+/* bridge steps */
+.tabs { display: flex; gap: 14px; direction: ltr; }
+.tab { padding: 14px 34px; border-radius: 999px; background: var(--color-surface); color: var(--color-text); font-family: var(--font-code); font-size: 36px; font-weight: 700; cursor: pointer; border: none; }
+.tab:hover { background: var(--color-accent-200); }
+.tab.on { background: var(--color-accent); color: var(--color-bg); }
+.b-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.b-grid .code-block { font-size: 32px; padding: 40px 48px; line-height: 1.45; }
+.b-table { display: flex; flex-direction: column; }
+.b-table .b-row.reveal { transform: translateX(-24px); }
+.b-table.grow .b-row { font-size: 34px; grid-template-columns: 0.9fr 1.9fr 1.2fr; }
+.b-table.grow .b-head { grid-template-columns: 0.9fr 1.9fr 1.2fr; }
+.b-table .b-row.reveal.in { transform: none; }
+.b-row { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: 16px; align-items: center; padding: 30px 8px; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); font-size: 38px; }
+.b-row > span { direction: ltr; text-align: right; }
+.b-row .ops { font-weight: 600; }
+.b-row .x { font-family: var(--font-heading); font-size: 46px; color: var(--color-accent-2-700); }
+.b-table.grow .b-row .x { color: var(--color-accent-700); }
+.b-head { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: 16px; padding: 0 8px 20px; border-bottom: 1px solid var(--color-divider); font-size: var(--type-small); color: color-mix(in srgb, var(--color-text) 75%, transparent); }
+
+/* O = order */
+.order { flex: 1; display: flex; align-items: center; gap: 90px; }
+.big-o { width: 400px; height: 400px; flex-shrink: 0; border-radius: 50%; background: var(--color-accent); color: var(--color-bg); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 300px; line-height: 1; }
+.order-text { display: flex; flex-direction: column; gap: 44px; }
+.order-eq { display: flex; align-items: baseline; gap: 30px; font-family: var(--font-heading); font-size: 90px; line-height: 1.1; }
+.order-eq .ltr { color: var(--color-accent-700); }
+.order-eq u { text-decoration-thickness: 6px; text-underline-offset: 12px; }
+.read-pill { display: flex; align-items: center; gap: 28px; padding: 26px 44px; border-radius: 999px; background: var(--color-sage-tint); align-self: flex-start; font-size: 48px; }
+.read-pill .code { font-weight: 700; font-size: 60px; color: var(--color-accent-2-800); }
+
+/* complexity types */
+.types { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: center; margin-top: 30px; }
+.type { display: flex; flex-direction: column; gap: 28px; padding: 40px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.type svg { width: 100%; height: auto; }
+.type .o { direction: ltr; text-align: right; font-family: var(--font-code); font-weight: 700; font-size: 64px; }
+.type h3 { font-family: var(--font-heading); font-weight: 400; font-size: 46px; margin: 0 0 10px; white-space: nowrap; }
+.type .en { direction: ltr; text-align: right; font-size: 34px; font-weight: 600; color: var(--color-muted); }
+
+/* gradual reveal: each click / arrow shows the next .reveal element */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .4s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.term.main.reveal { transform: translateY(16px) scale(1.06); }
+.term.main.reveal.in { transform: scale(1.06); }
+.term.off.reveal.in { opacity: .6; }
+.step-pill { direction: ltr; padding: 14px 34px; border-radius: 999px; background: var(--color-accent); color: var(--color-bg); font-family: var(--font-code); font-size: 36px; font-weight: 700; white-space: nowrap; }
+
+/* examples */
+.ex-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.ex-grid .code-block { font-size: 32px; line-height: 1.45; padding: 40px 48px; }
+.side { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; align-self: stretch; justify-content: center; width: 100%; min-width: 0; }
+.count { display: flex; flex-direction: column; gap: 20px; align-self: stretch; padding-top: 22px; }
+.count-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 36px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); font-size: 38px; }
+.count-row .nv { font-size: 34px; white-space: nowrap; }
+.count-row .ops { font-weight: 600; white-space: nowrap; }
+.worst-tag { font-size: 26px; font-weight: 700; padding: 8px 20px; border-radius: 999px; background: var(--color-accent); color: var(--color-bg); white-space: nowrap; }
+.worst-tag bdi { font-weight: 600; }
+.o-result { display: flex; align-items: center; gap: 24px; padding: 20px 44px; border-radius: 999px; background: var(--color-sage-tint); font-size: 40px; font-weight: 600; color: var(--color-accent-2-700); }
+.o-result .code { direction: ltr; unicode-bidi: isolate; font-weight: 700; font-size: 56px; }
+.math { white-space: nowrap; direction: ltr; unicode-bidi: isolate; font-family: var(--font-code); font-weight: 700; font-size: 46px; }
+.out { direction: ltr; text-align: left; white-space: pre; margin: 0; font-family: var(--font-code); font-size: 42px; line-height: 1.2; letter-spacing: 6px; padding: 28px 44px; border-radius: var(--radius-lg); background: var(--color-neutral-100); box-shadow: var(--shadow-sm); color: var(--color-accent-700); }
+.out-label { white-space: nowrap; font-size: var(--type-kicker); font-weight: 600; color: var(--color-muted); margin-bottom: -16px; }
+.two-code .rounds { margin-top: 20px; display: inline-flex; padding: 12px 32px; border-radius: 999px; background: var(--color-surface); box-shadow: var(--shadow-sm); font-size: 38px; font-weight: 600; gap: 12px; }
+.ex-result { margin-top: 36px; align-self: flex-start; }
+/* summary ladder */
+.ladder { flex: 1; display: flex; align-items: center; justify-content: center; gap: 56px; }
+.rung { width: 300px; height: 300px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-surface); box-shadow: var(--shadow-sm); direction: ltr; font-family: var(--font-code); font-weight: 700; font-size: 64px; }
+.rung.q { background: transparent; box-shadow: none; border: 6px dashed var(--color-accent); color: var(--color-accent); font-family: var(--font-heading); font-weight: 400; font-size: 160px; }
+.ladder-q { text-align: center; font-family: var(--font-heading); font-size: 60px; line-height: 1.25; margin: 0 0 20px; }
+
+/* statement slide */
+.statement { justify-content: center; gap: 40px; }
+.statement { gap: 0; }
+.statement .big-q { font-family: var(--font-heading); font-weight: 400; font-size: 130px; line-height: 1.1; margin: 0 0 80px; }
+.statement .ans { font-size: 64px; line-height: 1.3; margin: 0; color: var(--color-muted); }
+.statement .ans-main { font-family: var(--font-heading); font-size: 110px; line-height: 1.2; margin: 8px 0 0; color: var(--color-accent-700); }
+/* reasons */
+.reasons { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 48px; }
+.reason { display: flex; align-items: center; gap: 36px; font-size: 52px; line-height: 1.3; }
+.reason .num { flex-shrink: 0; width: 96px; height: 96px; border-radius: 50%; background: var(--color-accent); color: var(--color-bg); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 52px; }
+/* titles with counter, idea pill */
+.slide-title .of { font-family: var(--font-body); font-size: 40px; font-weight: 500; color: var(--color-muted); margin-right: 16px; }
+.idea-pill { margin-top: 32px; padding: 24px 36px; border-radius: var(--radius-lg); background: var(--color-sage-tint); color: var(--color-accent-2-700); font-size: 36px; font-weight: 600; line-height: 1.35; }
+/* calc rows */
+.calc-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 22px; font-size: 36px; font-weight: 600; }
+.calc-row .math { font-size: 42px; }
+.worst-line { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; font-size: 36px; font-weight: 600; }
+.tri { direction: ltr; display: grid; grid-template-columns: auto auto; gap: 4px 40px; padding: 28px 44px; border-radius: var(--radius-lg); background: var(--color-neutral-100); box-shadow: var(--shadow-sm); font-family: var(--font-code); font-size: 42px; line-height: 1.2; }
+.tri .stars { color: var(--color-accent-700); letter-spacing: 6px; }
+.tri .it { color: var(--color-accent-2-700); font-weight: 700; text-align: right; }
+.tri .it.reveal { transform: none; }
+.tri-wrap { display: flex; align-items: flex-start; gap: 72px; }
+.tri-col { display: flex; flex-direction: column; gap: 14px; }
+.tri-col .out-label { margin: 0; }
+.out.it-col { background: transparent; box-shadow: none; letter-spacing: 0; color: var(--color-accent-2-700); text-align: right; padding-left: 0; padding-right: 8px; font-size: 34px; line-height: 50.4px;}
+.tri-col:last-child .out-label { text-align: right; }
+
+/* navigation */
+.nav-btn { direction: ltr; position: fixed; top: 50%; transform: translateY(-50%); width: 64px; height: 64px; border-radius: 999px; border: none; background: var(--color-surface); color: var(--color-text); font-size: 30px; cursor: pointer; box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; z-index: 10; font-family: var(--font-body); }
+.nav-btn:hover { background: var(--color-accent); color: var(--color-bg); }
+.nav-prev { left: 24px; }
+.nav-next { right: 24px; }
+.slide-counter { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 15px; color: var(--color-text); background: var(--color-surface); padding: 6px 18px; border-radius: 999px; z-index: 10; white-space: nowrap; }
+
+@media print {
+  html, body { overflow: visible; height: auto; background: none; }
+  #stage { position: static; transform: none !important; }
+  .slide { position: relative; display: flex !important; width: 1920px; height: 1080px; break-after: page; }
+  .nav-btn, .slide-counter, .controls { display: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide cover" data-label="שער">
+  <h1 class="display">יעילות</h1>
+  <div class="meta"><span>חגית ידוב</span><span>·</span><span>2026</span></div>
+</section>
+
+<section class="slide" data-label="יעילות או סיבוכיות">
+  <h2 class="slide-title">מה נלמד?</h2>
+  <div class="terms">
+    <div class="term"><div class="kicker">שם הפרק</div><h3>יעילות</h3><div class="en ltr" style="text-align:right">Efficiency</div></div>
+    <div class="term main"><div class="kicker">מה הנושא</div><h3>סיבוכיות זמן ריצה</h3><div class="en ltr" style="text-align:right">Time Complexity</div><p>חישוב מספר צעדים כפונקציה של אורך הקלט (<span class="nv">n</span>)</p></div>
+    <div class="term off"><h3>זמן ריצה בפועל</h3><p>תלוי במחשב ובמצבו ברגע נתון</p></div>
+  </div>
+  <div class="note-pill reveal">כשכתוב "חשבו זמן ריצה" – הכוונה לסיבוכיות</div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="שאלה 1 – כמה צעדים">
+  <div class="head">
+    <h2 class="slide-title">כמה צעדים התוכנית מבצעת?</h2>
+    <a class="menti" target="_blank"><div class="qr">QR</div><div class="txt"><b>menti.com</b><span>קוד: <span class="menti-code"></span></span></div></a>
+  </div>
+  <div class="q-grid">
+<pre class="code-block"><span class="hl">int n = int.Parse(Console.ReadLine());</span>
+int sum = 0;
+for (int i = 0; i &lt; n; i++)
+{
+    sum += i;
+}
+Console.WriteLine(sum);</pre>
+    <div>
+      <div class="vote" data-options='["מעט","הרבה","לא יודע/ת"]' data-correct="2"></div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="שאלה 2 – איזו יעילה יותר">
+  <div class="head">
+    <h2 class="slide-title">איזו תוכנית יעילה יותר?</h2>
+    <a class="menti" target="_blank"><div class="qr">QR</div><div class="txt"><b>menti.com</b><span>קוד: <span class="menti-code"></span></span></div></a>
+  </div>
+  <div class="two-code">
+    <div><h3>תוכנית 1</h3>
+<pre class="code-block sm" style="font-size:27px">int n = int.Parse(Console.ReadLine());
+int sum = 0;
+for (int i = 0; i &lt; n; i++)
+{
+    int grade = int.Parse(Console.ReadLine());
+    sum += grade;
+}
+double avg = (double)sum / n;</pre></div>
+    <div><h3>תוכנית 2</h3>
+<pre class="code-block sm" style="font-size:27px">int n = int.Parse(Console.ReadLine());
+int sum = 0;
+double avg = 0;
+for (int i = 0; i &lt; n; i++)
+{
+    int grade = int.Parse(Console.ReadLine());
+    sum += grade;
+<span class="hl">    avg = (double)sum / (i + 1);</span>
+}</pre></div>
+  </div>
+  <div class="vote row" style="margin-top:36px" data-options='["הראשונה","השנייה","אותו דבר","לא יודע/ת"]' data-correct="2"></div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="הנחה – סיבוב 1">
+  <div class="head">
+    <h2 class="slide-title">כמה טובה ההנחה?</h2>
+    <a class="menti" target="_blank"><div class="qr">QR</div><div class="txt"><b>menti.com</b><span>קוד: <span class="menti-code"></span></span></div></a>
+  </div>
+  <div class="deal-grid">
+    <div class="deal"><div class="round">סיבוב 1</div><div class="item">חולצה</div><div class="price">150 ₪</div><div class="off-pill"><span>הנחה:</span><b>30 ₪</b></div></div>
+    <div class="rating"></div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="הנחה – סיבוב 2">
+  <div class="head">
+    <h2 class="slide-title">כמה טובה ההנחה?</h2>
+    <a class="menti" target="_blank"><div class="qr">QR</div><div class="txt"><b>menti.com</b><span>קוד: <span class="menti-code"></span></span></div></a>
+  </div>
+  <div class="deal-grid">
+    <div class="deal"><div class="round">סיבוב 2</div><div class="item">חולצה</div><div class="price">150 ₪</div><div class="off-pill"><span>הנחה:</span><b>60 ₪</b></div></div>
+    <div class="rating"></div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="הנחה – סיבוב 3">
+  <div class="head">
+    <h2 class="slide-title">כמה טובה ההנחה?</h2>
+    <a class="menti" target="_blank"><div class="qr">QR</div><div class="txt"><b>menti.com</b><span>קוד: <span class="menti-code"></span></span></div></a>
+  </div>
+  <div class="deal-grid">
+    <div class="deal"><div class="round">סיבוב 3</div><div class="item">חולצה</div><div class="price">150 ₪</div><div class="off-pill"><span>הנחה:</span><b>100 ₪</b></div></div>
+    <div class="rating"></div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="הנחה – בית">
+  <div class="head">
+    <h2 class="slide-title">כמה טובה ההנחה?</h2>
+    <a class="menti" target="_blank"><div class="qr">QR</div><div class="txt"><b>menti.com</b><span>קוד: <span class="menti-code"></span></span></div></a>
+  </div>
+  <div class="deal-grid">
+    <div class="deal"><div class="round">ועכשיו…</div><div class="item">בית</div><div class="price long">2,000,000 ₪</div><div class="off-pill"><span>הנחה:</span><b>100 ₪</b></div></div>
+    <div class="rating"></div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide statement" data-label="הרבה או מעט">
+  <h2 class="big-q">הרבה או מעט?</h2>
+  <p class="ans reveal" data-step="1">תלוי בהקשר,</p>
+  <p class="ans-main reveal" data-step="1">ובעיקר – בכמות הנתונים</p>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="מתי זה באמת יותר – n+3">
+  <div class="head" style="align-items:center">
+    <h2 class="slide-title">פעולות לפני הלולאה<span class="of"></span></h2>
+    <div class="step-pill">n + 3</div>
+  </div>
+  <div class="b-grid">
+<pre class="code-block"><span class="hl">Console.WriteLine("Enter n:");</span>
+<span class="hl">int n = int.Parse(Console.ReadLine());</span>
+<span class="hl">int sum = 0;</span>
+for (int i = 1; i &lt;= n; i++)
+{
+    sum += i;
+}</pre>
+    <div class="b-table">
+      <div class="b-head"><span class="nv" style="text-align:right">n</span><span>מספר פעולות</span><span>פי כמה יותר מ-<span class="nv">n</span></span></div>
+      <div class="b-row reveal"><span>10</span><span class="ops">13</span><span class="x">×1.3</span></div>
+      <div class="b-row reveal"><span>1,000</span><span class="ops">1,003</span><span class="x">×1.003</span></div>
+      <div class="b-row reveal"><span>1,000,000</span><span class="ops">1,000,003</span><span class="x">≈ ×1</span></div>
+      <div class="idea-pill reveal">מספר הפעולות גדל ביחס ל - <span class="nv">n</span> <br>+ תוספת שהיא זניחה ככל ש - <span class="nv">n</span> גדל</div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="בסיבוכיות n גדול – למה">
+  <h2 class="slide-title">בסיבוכיות – מתייחסים בעיקר למקרים בהם <span class="nv">n</span> הוא גדול</h2>
+  <div class="reasons">
+    <div class="reason reveal"><span class="num">1</span><span>עבור <span class="nv">n</span> קטן – המחשב מספיק מהיר, ההבדל אינו מורגש</span></div>
+    <div class="reason reveal"><span class="num">2</span><span>תוכנות אמיתיות עובדות על כמויות גדולות של נתונים</span></div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="בסיבוכיות n גדול – דוגמאות">
+  <h2 class="slide-title">לדוגמה</h2>
+  <div class="world">
+    <div><div class="img-drop" data-src="images/autonomous.jpg">תמונה: נהיגה אוטונומית</div><h3>נהיגה אוטונומית</h3><p>זרם נתונים מהחיישנים ללא הפסקה – החלטה בשבריר שנייה</p></div>
+    <div><div class="img-drop" data-src="images/monitoring.jpg">תמונה: ניטור מטופל</div><h3>ניטור מטופל</h3><p>מטופל אחד – מספר חיישנים, אלפי דגימות בכל שנייה</p></div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="מתי זה באמת יותר – 5n">
+  <div class="head" style="align-items:center">
+    <h2 class="slide-title">פעולות בתוך הלולאה<span class="of"></span></h2>
+    <div class="step-pill">5n</div>
+  </div>
+  <!--p class="caption">פעולות בתוך הלולאה</p-->
+  <div class="b-grid">
+<pre class="code-block" style="font-size:27px; padding:40px 36px">int sum = 0;
+double avg = 0;
+for (int i = 0; i &lt; n; i++)
+{
+<span class="hl">    int grade = int.Parse(Console.ReadLine());
+    sum += grade;
+    avg = (double)sum / (i + 1);</span>
+}</pre>
+    <div class="b-table">
+      <div class="b-head"><span class="nv" style="text-align:right">n</span><span>מספר פעולות</span><span>פי כמה יותר מ-<span class="nv">n</span></span></div>
+      <div class="b-row reveal"><span>10</span><span class="ops">50</span><span class="x">×5</span></div>
+      <div class="b-row reveal"><span>1,000</span><span class="ops">5,000</span><span class="x">×5</span></div>
+      <div class="b-row reveal"><span>1,000,000</span><span class="ops">5,000,000</span><span class="x">×5</span></div>
+      <div class="idea-pill reveal">מספר הפעולות גדל ביחס ל - <span class="nv">n</span> בקצב קבוע (פי 5)</div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="מתי זה באמת יותר – n²">
+  <div class="head" style="align-items:center">
+    <h2 class="slide-title">לולאה בתוך לולאה<span class="of"></span></h2>
+    <div class="step-pill">n²</div>
+  </div>
+  <!--p class="caption">לולאה בתוך לולאה</p-->
+  <div class="b-grid">
+<pre class="code-block">int sum = 0;
+for (int i = 0; i &lt; n; i++)
+{
+<span class="hl">    for (int j = 0; j &lt; n; j++)</span>
+<span class="hl">    {</span>
+<span class="hl">        sum += j;</span>
+<span class="hl">    }</span>
+<span class="hl">}</span></pre>
+    <div class="b-table grow">
+      <div class="b-head"><span class="nv" style="text-align:right">n</span><span>מספר פעולות</span><span>פי כמה יותר מ-<span class="nv">n</span></span></div>
+      <div class="b-row reveal"><span>10</span><span class="ops">100</span><span class="x">×10</span></div>
+      <div class="b-row reveal"><span>1,000</span><span class="ops">1,000,000</span><span class="x">×1,000</span></div>
+      <div class="b-row reveal"><span>1,000,000</span><span class="ops">1,000,000,000,000</span><span class="x">×1,000,000</span></div>
+      <div class="idea-pill reveal">ככל ש - <span class="nv">n</span> גדל, יש עלייה גם בקצב הגידול</div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="סוגי סיבוכיות">
+  <h2 class="slide-title">סוגי סיבוכיות</h2>
+  <div class="types">
+    <div class="type">
+      <div><h3>סיבוכיות קבועה</h3><div class="en">Constant</div></div>
+      <svg viewBox="0 0 300 210"><path d="M24 186 L290 186 M24 186 L24 12" stroke="#82796a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M24 140 L286 140" stroke="#7a8a5e" stroke-width="10" stroke-linecap="round" fill="none"/><text x="290" y="208" font-size="22" fill="#82796a" font-family="Consolas,monospace" text-anchor="end">n</text></svg>
+      <div class="o" data-step="1" style="color:var(--color-accent-2-700)">O(1)</div>
+    </div>
+    <div class="type">
+      <div><h3>סיבוכיות לינארית</h3><div class="en">Linear</div></div>
+      <svg viewBox="0 0 300 210"><path d="M24 186 L290 186 M24 186 L24 12" stroke="#82796a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M24 186 L286 40" stroke="#c67139" stroke-width="10" stroke-linecap="round" fill="none"/><text x="290" y="208" font-size="22" fill="#82796a" font-family="Consolas,monospace" text-anchor="end">n</text></svg>
+      <div class="o" data-step="1" style="color:var(--color-accent-600)">O(n)</div>
+    </div>
+    <div class="type">
+      <div><h3>סיבוכיות ריבועית</h3><div class="en">Quadratic</div></div>
+      <svg viewBox="0 0 300 210"><path d="M24 186 L290 186 M24 186 L24 12" stroke="#82796a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M24 186 Q 210 186 270 16" stroke="#8c491a" stroke-width="10" stroke-linecap="round" fill="none"/><text x="290" y="208" font-size="22" fill="#82796a" font-family="Consolas,monospace" text-anchor="end">n</text></svg>
+      <div class="o" data-step="1" style="color:var(--color-accent-700)">O(n²)</div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="O = סדר גודל">
+  <h2 class="slide-title">מאיפה בא ה-<bdi>O</bdi>?</h2>
+  <div class="order">
+    <div class="big-o">O</div>
+    <div class="order-text">
+      <div class="order-eq"><span class="ltr"><u>O</u>rder</span><span>=</span><span>סדר גודל</span></div>
+      <div class="read-pill"><bdi class="code">O(n)</bdi><span>"סדר גודל של <span class="nv">n</span>"</span></div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+
+
+<section class="slide" data-label="דוגמה – O(1)">
+  <h2 class="slide-title">דוגמה – סיבוכיות קבועה</h2>
+  <p class="caption">בדיקת ציון – עובר או נכשל</p>
+  <div class="ex-grid">
+<pre class="code-block">int grade = int.Parse(Console.ReadLine());
+if (grade &gt;= 56)
+{
+    Console.WriteLine("Passed");
+    Console.WriteLine("Well done!");
+}
+else
+{
+    Console.WriteLine("Failed");
+}</pre>
+    <div class="side">
+      <div class="count">
+        <div class="count-row reveal" data-step="1"><span class="nv">grade &gt;= 56</span><span class="ops">2 פעולות</span></div>
+        <div class="count-row reveal" data-step="2"><span class="nv">else</span><span class="ops">פעולה אחת</span></div>
+      </div>
+      <div class="worst-line reveal" data-step="3"><span class="worst-tag">המקרה הגרוע ביותר · <bdi>Worst Case</bdi></span><span>סופרים את הענף הארוך</span></div>
+      <div class="o-result reveal" data-step="4"><span>לא תלוי בגודל הקלט:  זה עדיין</span><span class="code">O(1)</span></div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="דוגמה – O(n)">
+  <h2 class="slide-title">דוגמה – סיבוכיות לינארית</h2>
+  <p class="caption">הדפסת המספרים הזוגיים עד <span class="nv">n</span></p>
+  <div class="ex-grid">
+<pre class="code-block"><span class="hl">for (int i = 2; i &lt;= n; i += 2)</span>
+{
+    Console.WriteLine(i);
+}</pre>
+    <div class="side">
+      <div class="count-row reveal" style="align-self:stretch"><span>מספר איטרציות</span><span class="nv">n/2</span></div>
+      <div class="o-result reveal"><span><bdi>n/2</bdi> :  זה עדיין</span><span class="code">O(n)</span></div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="דוגמה – מלבן">
+  <h2 class="slide-title">דוגמה – מלבן</h2>
+  <p class="caption">הדפסת מלבן של כוכביות: <span class="nv">n</span> שורות, <span class="nv">m</span> עמודות</p>
+  <div class="ex-grid">
+<pre class="code-block">for (int i = 0; i &lt; n; i++)
+{
+<span class="hl">    for (int j = 0; j &lt; m; j++)</span>
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}</pre>
+    <div class="side">
+      <div class="out-label reveal" data-step="1">פלט עבור <span class="nv">n = 3, m = 5</span></div>
+      <pre class="out reveal" data-step="1">*****
+*****
+*****</pre>
+      <div class="math reveal" data-step="2">n · m</div>
+      <div class="calc-row reveal">גם n וגם m משפיעים – לכן מתחשבים בשניהם</div>
+      <div class="o-result reveal" data-step="3"><span class="code">O(n · m)</span></div>
+      <div class="calc-row reveal" data-step="4"><span>ואם זה ריבוע?</span><span class="math">n = m</span><span>ולכן</span><span class="math">O(n²)</span></div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="דוגמה – משולש">
+  <h2 class="slide-title">דוגמה – משולש</h2>
+  <p class="caption">הלולאה הפנימית גדלה בכל איטרציה</p>
+  <div class="ex-grid">
+<pre class="code-block">for (int i = 1; i &lt;= n; i++)
+{
+<span class="hl">    for (int j = 1; j &lt;= i; j++)</span>
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}</pre>
+    <div class="side">
+      <div class="tri-wrap">
+        <div class="tri-col reveal" data-step="1">
+          <div class="out-label">פלט עבור <span class="nv">n = 5</span></div>
+          <pre class="out">*
+**
+***
+****
+*****</pre>
+        </div>
+        <div class="tri-col reveal" data-step="2">
+          <div class="out-label">איטרציות בכל שורה</div>
+          <pre class="out it-col">1
+2
+3
+4
+5</pre>
+        </div>
+      </div>
+      <div class="calc-row reveal" data-step="3"><span>סה״כ איטרציות:</span><span class="math">1 + 2 + … + n</span></div>
+      <div class="calc-row reveal" data-step="4"><span>סכום סדרה חשבונית:</span><span class="math">n(n+1)/2 = ½n² + ½n</span></div>
+      <div class="o-result reveal" data-step="5"><span>זה עדיין </span><span class="code">O(n²)</span></div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="שתי לולאות ברצף">
+  <h2 class="slide-title">מה הסיבוכיות?</h2>
+  <p class="caption">שתי לולאות – אחת אחרי השנייה</p>
+  <div class="ex-grid">
+<pre class="code-block">int sum = 0, count = 0;
+<span class="hl">for (int i = 0; i &lt; n; i++)</span>
+{
+    sum += i;
+}
+<span class="hl">for (int i = 0; i &lt; m; i++)</span>
+{
+    count++;
+}</pre>
+    <div class="side">
+      <div class="math reveal">n + m</div>
+      <div class="calc-row reveal">לא יודעים מי גדול יותר – לכן מתחשבים בשניהם</div>
+      <div class="o-result reveal"><span class="code">O(n + m)</span></div>
+    </div>
+  </div>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-label="מהקטן לגדול">
+  <h2 class="slide-title">מהקטן לגדול</h2>
+  <div class="ladder">
+    <div class="rung reveal" data-step="1">O(1)</div>
+    <div class="rung q reveal" data-step="4"><span class="reveal" data-step="5">?</span></div>
+    <div class="rung reveal" data-step="2">O(n)</div>
+    <div class="rung reveal" data-step="3">O(n²)</div>
+  </div>
+  <p class="ladder-q reveal" data-step="6">האם אפשר לפתור בעיה בפחות צעדים, באופן משמעותי, מכמות הנתונים?</p>
+  <div class="page-foot" aria-hidden="true"></div>
+</section>
+
+<button class="nav-btn nav-prev" id="prevBtn" aria-label="השקופית הקודמת">&lsaquo;</button>
+<button class="nav-btn nav-next" id="nextBtn" aria-label="השקופית הבאה">&rsaquo;</button>
+<div class="slide-counter" id="slideCounter" dir="ltr"></div>
+<div class="mode-pill">מצב גיבוי – ספירה בכיתה</div>
+</div>
+
+<script>
+/* ===== Mentimeter: fill these in when the Mentimeter presentation is ready ===== */
+var MENTI_CODE = '____ ____';      // join code
+var MENTI_URL  = '';               // link to the Mentimeter presentation (opens on click)
+var MENTI_QR   = 'images/menti-qr.png'; // QR image file (upload it to the images folder)
+/* Press M during the lesson to switch to backup mode (counting votes on the slide) and back. */
+
+document.querySelectorAll('.menti-code').forEach(function (e) { e.textContent = MENTI_CODE; });
+document.querySelectorAll('.menti').forEach(function (a) {
+  if (MENTI_URL) a.href = MENTI_URL;
+  if (MENTI_QR) {
+    var q = a.querySelector('.qr'), im = new Image();
+    im.onload = function () { q.textContent = ''; q.style.backgroundImage = 'url("' + MENTI_QR + '")'; };
+    im.src = MENTI_QR;
+  }
+});
+
+/* ===== choice votes ===== */
+document.querySelectorAll('.vote').forEach(function (box) {
+  var labels = JSON.parse(box.dataset.options), correct = +box.dataset.correct, counts = labels.map(function () { return 0; });
+  var opts = labels.map(function (l, i) {
+    var b = document.createElement('button');
+    b.className = 'opt' + (i === correct ? ' correct' : '');
+    b.innerHTML = '<span class="bar"></span><span class="lbl">' + l + '<span class="tag">התשובה</span></span><span class="cnt">0</span>';
+    b.addEventListener('click', function () { counts[i]++; draw(); });
+    box.appendChild(b); return b;
+  });
+  function draw() {
+    var t = counts.reduce(function (a, c) { return a + c; }, 0);
+    opts.forEach(function (b, i) { b.querySelector('.cnt').textContent = counts[i]; b.querySelector('.bar').style.width = (t ? counts[i] / t * 100 : 0) + '%'; });
+  }
+  var ctr = document.createElement('div'); ctr.className = 'controls';
+  ctr.innerHTML = '<button class="btn">הצגת התשובה</button><button class="btn ghost">איפוס</button>';
+  var rev = ctr.children[0], rst = ctr.children[1];
+  rev.addEventListener('click', function () { box.classList.toggle('revealed'); rev.textContent = box.classList.contains('revealed') ? 'הסתרת התשובה' : 'הצגת התשובה'; });
+  rst.addEventListener('click', function () { counts = counts.map(function () { return 0; }); box.classList.remove('revealed'); rev.textContent = 'הצגת התשובה'; draw(); });
+  box.after(ctr);
+});
+
+/* ===== 1-5 rating ===== */
+document.querySelectorAll('.rating').forEach(function (box) {
+  var counts = [0, 0, 0, 0, 0];
+  box.innerHTML = '<div class="r-cols"></div><div class="r-scale"><span>1 = לא שווה</span><span>5 = מעולה</span></div>' +
+    '<div class="r-foot"><span>ממוצע: <span class="avg">–</span></span><button class="btn ghost">איפוס</button></div>';
+  var cols = box.querySelector('.r-cols');
+  var items = counts.map(function (_, i) {
+    var c = document.createElement('button'); c.className = 'r-col';
+    c.innerHTML = '<span class="cnt">0</span><span class="bar-wrap"><span class="bar"></span></span><span class="num">' + (i + 1) + '</span>';
+    c.addEventListener('click', function () { counts[i]++; draw(); });
+    cols.appendChild(c); return c;
+  });
+  function draw() {
+    var t = 0, s = 0, m = Math.max.apply(null, counts.concat(1));
+    counts.forEach(function (c, i) { t += c; s += c * (i + 1); items[i].classList.toggle('hi', c > 0 && c === m); items[i].querySelector('.cnt').textContent = c; items[i].querySelector('.bar').style.height = (c / m * 100) + '%'; });
+    box.querySelector('.avg').textContent = t ? (s / t).toFixed(1) : '–';
+  }
+  box.querySelector('.r-foot .btn').addEventListener('click', function () { counts = [0, 0, 0, 0, 0]; draw(); });
+});
+
+/* ===== images: loaded from files in the images folder (placeholder text shows until the file exists) ===== */
+document.querySelectorAll('.img-drop').forEach(function (d) {
+  var src = d.dataset.src, im = new Image();
+  im.onload = function () { d.style.backgroundImage = 'url("' + src + '")'; d.classList.add('filled'); };
+  im.src = src;
+});
+
+/* ===== gradual reveal (slides with .reveal elements) ===== */
+document.querySelectorAll('.slide').forEach(function (slide) {
+  var els = slide.querySelectorAll('.reveal');
+  if (!els.length) return;
+  var items = [];
+  els.forEach(function (el) { var s = el.dataset.step; if (s) { (items[s - 1] = items[s - 1] || []).push(el); } else items.push([el]); });
+  var shown = 0;
+  function render() { items.forEach(function (g, i) { g.forEach(function (el) { el.classList.toggle('in', i < shown); }); }); }
+  slide.__step = function (d) {
+    if (d > 0 && shown < items.length) { shown++; render(); return true; }
+    if (d < 0 && shown > 0) { shown--; render(); return true; }
+    return false;
+  };
+  slide.__enter = function (dir) { shown = dir < 0 ? items.length : 0; render(); };
+});
+
+/* ===== deck ===== */
+(function () {
+  var slides = document.querySelectorAll('.slide'), idx = 0;
+  function show(i, dir) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { s.classList.toggle('active', n === idx); });
+    if (slides[idx].__enter) slides[idx].__enter(dir || 1);
+    document.getElementById('slideCounter').textContent = (idx + 1) + ' / ' + slides.length;
+  }
+  function go(dir) {
+    var s = slides[idx];
+    if (s.__step && s.__step(dir)) return;
+    if ((dir > 0 && idx < slides.length - 1) || (dir < 0 && idx > 0)) show(idx + dir, dir);
+  }
+  document.getElementById('prevBtn').addEventListener('click', function () { go(-1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(1); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'm' || e.key === 'M' || e.key === 'צ') { document.body.classList.toggle('backup'); return; }
+    if (e.shiftKey && e.key === 'ArrowRight') { e.preventDefault(); if (idx < slides.length - 1) show(idx + 1, 1); return; }
+    if (e.shiftKey && e.key === 'ArrowLeft') { e.preventDefault(); if (idx > 0) show(idx - 1, -1); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  var zoom = 1, ox = 0, oy = 0;
+  function fit() { return Math.min(window.innerWidth / 1920, window.innerHeight / 1080); }
+  function scale() {
+    var S = fit() * zoom;
+    document.getElementById('stage').style.transform = 'translate(calc(-50% + ' + ox + 'px), calc(-50% + ' + oy + 'px)) scale(' + S + ')';
+  }
+  window.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    var S = fit() * zoom, nz = Math.min(4, Math.max(1, zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1))), S2 = fit() * nz;
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    var px = (e.clientX - cx - ox) / S, py = (e.clientY - cy - oy) / S;
+    ox = e.clientX - cx - px * S2; oy = e.clientY - cy - py * S2; zoom = nz;
+    if (zoom === 1) { ox = 0; oy = 0; }
+    scale();
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) { if (e.ctrlKey && e.key === '0') { e.preventDefault(); zoom = 1; ox = 0; oy = 0; scale(); } });
+  window.addEventListener('resize', scale);
+  scale(); requestAnimationFrame(scale); window.addEventListener('load', scale);
+  if (window.ResizeObserver) new ResizeObserver(scale).observe(document.body);
+  show(0);
+  window.goToSlide = show;
+})();
+</script>
+</body>
+</html>
